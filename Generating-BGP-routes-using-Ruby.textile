@@ -1,6 +1,6 @@
 This example demonstrates how to write a bgp route generator in "Ruby":http://ruby-lang.org/.
 
-"yaml":http://www.yaml.org/  markup language is used to describe a neigbor and the routes that we want to send to that neighbor.
+"yaml":http://www.yaml.org/  markup language is used to describe a neigbhor and the routes that we want to send to that neighbor.
 
 <pre>
 --- 
