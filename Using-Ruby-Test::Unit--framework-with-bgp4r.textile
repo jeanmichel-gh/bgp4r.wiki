@@ -2,7 +2,7 @@ It is possible to write and automate tests that validate a device under test con
 
 Let's write,
 
-* [[a test that ensures that a malformed BGP update message is greeted by a BGP Notification message from the DUT.]]
+* "a test that ensures that a malformed BGP update message is greeted by a BGP Notification message from the DUT":http://wiki.github.com/jesnault/bgp4r/a-test-that-ensures-that-a-malformed-bgp-update-message-is-greeted-by-a-bgp-notification-message-from-the-dut
 * [[a test that verifies that an eBGP peering neighbor prepends its own AS number to the AS_PATH attribute when advertising prefixes.]]
 * [[ a test that verifies that  AS200 announces routes from AS100 to AS300]]
 
