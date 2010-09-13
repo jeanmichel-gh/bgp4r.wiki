@@ -7,7 +7,11 @@ Let's write,
 * [[ a test that verifies that  AS200 announces routes from AS100 to AS300]]
 
 
-root@jme-ubuntu:~# ruby -Ilaptop/bgp4r  laptop/bgp4r/examples/a_unit_test.rb -v
+<pre>root@jme-ubuntu:~# ruby -Ilaptop/bgp4r  laptop/bgp4r/examples/a_unit_test.rb -v</pre>
+
+Produces:
+
+<pre>
 Loaded suite laptop/bgp4r/examples/a_unit_test
 Started
 TestBgp#test_verify_community_attribute: 1.11 s: .
@@ -21,3 +25,4 @@ Finished in 4.447014 seconds.
 
 Test run options: --seed 63702 --verbose
 root@jme-ubuntu:~# 
+</pre>
