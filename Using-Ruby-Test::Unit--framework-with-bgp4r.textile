@@ -1,0 +1,23 @@
+It is possible to write and automate tests that validate a device under test conformance to the BGP protocol by leveraging the Test::Unit framework along with  BGP4R.
+
+Let's write,
+
+* [[a test that ensures that a malformed BGP update message is greeted by a BGP Notification message from the DUT.]]
+* [[a test that verifies that an eBGP peering neighbor prepends its own AS number to the AS_PATH attribute when advertising prefixes.]]
+* [[ a test that verifies that  AS200 announces routes from AS100 to AS300]]
+
+
+root@jme-ubuntu:~# ruby -Ilaptop/bgp4r  laptop/bgp4r/examples/a_unit_test.rb -v
+Loaded suite laptop/bgp4r/examples/a_unit_test
+Started
+TestBgp#test_verify_community_attribute: 1.11 s: .
+TestBgp#test_verify_missing_well_known_attribute_is_greeting_with_a_notification_from_as200: 1.11 s: .
+TestBgp#test_verify_that_200_is_prepended_to_aspath: 1.11 s: .
+TestBgp#test_verify_that_as200_announces_prefixes_learnt_from_as100: 1.12 s: .
+
+Finished in 4.447014 seconds.
+
+4 tests, 24 assertions, 0 failures, 0 errors, 0 skips
+
+Test run options: --seed 63702 --verbose
+root@jme-ubuntu:~# 
