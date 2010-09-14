@@ -1,5 +1,6 @@
+h2. Following ruby code:
 
-<pre>
+```ruby
 require "test/unit"
 require 'bgp4r'
 require 'timeout'
@@ -87,9 +88,9 @@ class TestBgp < Test::Unit::TestCase
   end
 
 end
-</pre>
+```
 
-Produces:
+h2. Produces:
 
 <pre>
 root@jme-ubuntu:~# ruby -Ilaptop/bgp4r  laptop/bgp4r/examples/unit-testing/prepend_aspath.rb 
