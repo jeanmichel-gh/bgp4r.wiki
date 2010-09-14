@@ -1,17 +1,13 @@
-<pre>
 
+h2. Following ruby code
+
+```ruby
 require "test/unit"
 require 'bgp4r'
 require 'timeout'
 
-Thread.abort_on_exception=true
-
 class TestBgp < Test::Unit::TestCase
-
   include BGP
-
-  # Log.create
-  # Log.level=Logger::DEBUG
 
   N100 = Class.new(BGP::Neighbor)
 
@@ -78,12 +74,10 @@ class TestBgp < Test::Unit::TestCase
   def send_update_to(n)
     n.send_message update1
   end
-
 end
+```
 
-</pre>
-
-Produces:
+h2. Produces:
 
 <pre>
 root@jme-ubuntu:~# ruby -Ilaptop/bgp4r  laptop/bgp4r/examples/unit-testing/malformed_update.rb -v
