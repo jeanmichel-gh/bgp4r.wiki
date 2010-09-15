@@ -1,4 +1,3 @@
-
 h2. Following ruby code
 
 ```ruby
