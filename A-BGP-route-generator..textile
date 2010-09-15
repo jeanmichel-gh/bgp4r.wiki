@@ -1,9 +1,11 @@
 This example demonstrates how to write a bgp route generator in "Ruby":http://ruby-lang.org/.
-
 "yaml":http://www.yaml.org/  markup language is used to describe a neigbhor and the routes that we want to send to that neighbor.
 
-<pre>
---- 
+
+h2. Config
+
+```yaml
+---
 neighbor: 
   router id: 1.1.1.1
   my as: 100
@@ -20,17 +22,19 @@ routes:
   origin: 1
   communities: 100:1 200:1 300:1
   as path: 200 300 400 500
-</pre>
+```
 
-The following code snippet:
+h2. The following code snippet:
 
-* gets the name of a yaml config file from the command line.
-* parses the yaml config
-* creates a neighbor object
-* starts peering
-* sends routes to its peer
+```ruby
 
-<pre><code>
+# 
+# o get name of config file from the command line.
+# o parse config
+# o create a neighbor
+# o start peering
+# o send routes to its peer
+#
 require 'rubygems'
 require 'bgp4r'
 require 'yaml'
@@ -39,8 +43,6 @@ include BGP
 require 'pp'
 config_file = ARGV[0] ||= File.basename($0) + ".yml"
 
-Log.create
-Log.level=Logger::DEBUG
 config = YAML::load_file(config_file)
 
 config.keys.each do |k|
@@ -54,7 +56,6 @@ config.keys.each do |k|
       when 'holdtime'           ; @holdtime = neighbor[k]
       when /neighbor\s+address/ ; @neighbor_addr = neighbor[k]
       when /local\s+address/    ; @local_addr = neighbor[k]
-      when 'capabilities'
       end
     end
   when 'routes'
@@ -68,22 +69,16 @@ config.keys.each do |k|
         @pack = _pack.to_i  ||=1 
       when /next\s*hop/     ; @nexthop= routes[k]
       when /local\s*pref/   ; @local_pref= routes[k]
-      when /med/          ; @med = routes[k]
-      when /origin/       ; @origin = routes[k]
-      when /communities/  ; @communities = routes[k]
+      when /med/            ; @med = routes[k]
+      when /origin/         ; @origin = routes[k]
+      when /communities/    ; @communities = routes[k]
       when /as\s*path/      ; @as_path= routes[k]
       end
     end
   end
 end
 
-neighbor = Neighbor.new \
-  :version => 4,
-  :my_as=> @my_as,
-  :remote_addr => @neighbor_addr,
-  :local_addr => @local_addr,
-  :id=> @router_id,
-  :holdtime=> @holdtime
+neighbor = Neighbor.new  :my_as=> @my_as, :remote_addr => @neighbor_addr,  :local_addr => @local_addr,  :id=> @router_id,  :holdtime=> @holdtime
 
 # neighbor.capability :as4_byte
 
@@ -106,24 +101,21 @@ nlris = Nlri.new
 end
 
 Thread.stop
-</code>
-</pre>
+```
 
-run it:
+h2. Produces:
 
-<pre> $ ruby routegen routegen.yaml</pre>
 
-produces:
+$ _*ruby routegen routegen.yaml*_
 
-<pre>
-ios#show ip route summary | inc bgp
+
+ 
+ios#_*show ip route summary | inc bgp*_
 bgp 100         0           1999        107946      287856
 ios#
-</pre>
 
 
-<pre>
-ios#show ip bgp ipv4 unicast 
+@ios#_*show ip bgp ipv4 unicast*_
 BGP table version is 13995, local router ID is 2.2.2.2
 Status codes: s suppressed, d damped, h history, * valid, > best, i - internal,
               r RIB-failure
@@ -141,4 +133,4 @@ Origin codes: i - IGP, e - EGP, ? - incomplete
 *>i11.0.0.144/28    192.168.1.6                   100      0 200 300 400 500 e
 *>i11.0.0.160/28    192.168.1.6                   100      0 200 300 400 500 e
 *>i11.0.0.176/28    192.168.1.6                   100      0 200 300 400 500 e
-</pre>
+
