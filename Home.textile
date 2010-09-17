@@ -2,6 +2,6 @@ Welcome to the bgp4r wiki!
 
 h1. Examples
 
-*  [[A Route Generator]]
+* [[A Route Generator]]
 * [[A test that ensures that a malformed BGP update message is greeted by a BGP Notification message from the DUT]]
 * [[A test that verifies that an eBGP peering neighbor prepends its own AS number to the AS_PATH attribute when advertising prefixes]]
