@@ -12,10 +12,11 @@ Since you can have multiple [afi, safi, forwarding_state] tuples in a gr cap,  G
 
 ## Produces:
 
-irb> puts gr
-  Option Capabilities Advertisement (2): [020c400a00780001010100010201]
+ puts gr
+
+  Option Capabilities Advertisement (2):  020c400a00780001010100010201
      Graceful Restart Extension (64), length: 4
        Restart Flags: [none], Restart Time 120s
          AFI IPv4 (1), SAFI Unicast (1), Forwarding state preserved (0x1)
          AFI IPv4 (1), SAFI Multicast (2), Forwarding state preserved (0x1)
-  =>
+
