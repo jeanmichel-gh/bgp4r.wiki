@@ -1,0 +1,23 @@
+```ruby
+origin = BGP::Origin.new :igp
+origin = BGP::Origin.new :egp
+origin = BGP::Origin.new :incomplete
+
+```
+
+<br/>
+
+<pre>
+irb> origin = BGP::Origin.new :igp
+=> #<BGP::Origin:0x1013d3c20 @flags=4, @type=1, @origin=0>
+irb> origin = BGP::Origin.new :egp
+=> #<BGP::Origin:0x1013ca080 @flags=4, @type=1, @origin=1>
+irb> origin = BGP::Origin.new :incomplete
+=> #<BGP::Origin:0x1013bee10 @flags=4, @type=1, @origin=2>
+irb> origin = BGP::Origin.new 0
+=> #<BGP::Origin:0x1013a7e68 @flags=4, @type=1, @origin=0>
+irb> origin = BGP::Origin.new 1
+=> #<BGP::Origin:0x101397e50 @flags=4, @type=1, @origin=1>
+irb> origin = BGP::Origin.new 2
+=> #<BGP::Origin:0x101386f60 @flags=4, @type=1, @origin=2>
+</pre>
