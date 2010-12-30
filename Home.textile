@@ -10,6 +10,7 @@ h1. Capabilities
 
 * [[4-Octet Autonomous System Number]]
 * [[Multiprotocol BGP]]
+* [[Route Refresh]]
 * [[Graceful Restart]]
 
 h1. Outbound Route Filtering
