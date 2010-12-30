@@ -8,6 +8,7 @@ h1. Examples
 
 h1. Capabilities
 
+* [[4-Octet Autonomous System Number]]
 * [[Graceful Restart]]
 
 h1. Outbound Route Filtering
