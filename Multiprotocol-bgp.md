@@ -10,6 +10,3 @@ Option Capabilities Advertisement (2): [0206010400020002]
       AFI IPv6 (2), SAFI Multicast (2)
 => nil
 
-irb> puts mbgp.to_shex
-0206010400020002
-=> nil
