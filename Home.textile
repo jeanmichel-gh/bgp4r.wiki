@@ -12,6 +12,7 @@ h1. Capabilities
 * [[Multiprotocol BGP]]
 * [[Route Refresh]]
 * [[Graceful Restart]]
+* [[Dynamic]]
 
 h1. Outbound Route Filtering
 
