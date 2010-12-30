@@ -1,0 +1,9 @@
+<pre>
+irb> rr = BGP::OPT_PARM::CAP::Route_refresh.new
+=> #<BGP::OPT_PARM::CAP::Route_refresh:0x10145fe28 @parm_type=2, @code=2>
+</pre>
+
+<pre>
+irb> rr = BGP::OPT_PARM::CAP::Route_refresh.new(128)
+=> #<BGP::OPT_PARM::CAP::Route_refresh:0x101452b60 @parm_type=2, @code=128>
+</pre>
