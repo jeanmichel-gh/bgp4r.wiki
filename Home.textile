@@ -17,3 +17,8 @@ h1. Capabilities
 h1. Outbound Route Filtering
 
 * [[Prefix ORF]]
+
+h1. Attributes
+
+* [[Origin]]
+
