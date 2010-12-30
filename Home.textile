@@ -21,4 +21,11 @@ h1. Outbound Route Filtering
 h1. Attributes
 
 * [[Origin]]
+* [[As Path]]
+* [[Next Hop]]
+* [[Local Preference]]
+* [[Multi Exit Descriptor]]
+* [[Communities]]
+
+
 
