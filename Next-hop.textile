@@ -3,7 +3,6 @@ BGP::Next_hop.new '10.0.0.1'
 BGP::Next_hop.new '192.168.0.1'
 ```
 <br/>
-
 <pre>
 irb(main):038:0>  BGP::Next_hop.new '10.0.0.1'
 => #<BGP::Next_hop:0x1012457a0 @flags=4, @type=3, @next_hop=#<IPAddr: IPv4:10.0.0.1/255.255.255.255>>
