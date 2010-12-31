@@ -28,3 +28,4 @@ h1. Attributes
 * [[Communities]]
 * [[Originator Id]]
 * [[Cluster List]]
+* [[Extended Communities]]
