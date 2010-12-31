@@ -33,3 +33,15 @@ irb> communities.to_shex
 
 
 ```
+```ruby
+
+irb> communities = Communities.new "145:60 145:10 145:30 145:20"
+=> #<BGP::Communities:0x1014775a0 ...>
+
+irb> communities.has? '145:60'
+=> true
+
+irb> communities.has? '145:61'
+=> false
+
+```
