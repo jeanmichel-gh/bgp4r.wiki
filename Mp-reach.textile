@@ -70,7 +70,7 @@ Mp Reach (14), length: 17, Flags [O]:
 
 ```ruby
 
-irb(main):098:0> mpr =  Mp_reach.new(:safi=>4, :nexthop=> ['10.0.0.1','10.0.0.2'], :nlri=> {:prefix=> '192.168.0.0/24', :label=>101} )
+irb> mpr =  Mp_reach.new :safi=>4, :nexthop=> ['10.0.0.1','10.0.0.2'], :nlri=> {:prefix=> '192.168.0.0/24', :label=>101} 
 => #<BGP::Mp_reach:0x101412150
  @flags=8,
  @nexthops=
@@ -86,7 +86,7 @@ irb(main):098:0> mpr =  Mp_reach.new(:safi=>4, :nexthop=> ['10.0.0.1','10.0.0.2'
  @type=14>
 => nil
 
-irb(main):100:0> puts mpr.to_s(:tcpdump)
+irb> puts mpr.to_s(:tcpdump)
 Mp Reach (14), length: 20, Flags [O]: 
     AFI IPv4 (1), SAFI Labeled NLRI (4)
     nexthop: 10.0.0.1, 10.0.0.2
@@ -94,4 +94,40 @@ Mp Reach (14), length: 20, Flags [O]:
    0x0000:  0001 0408 0a00 0001 0a00 0002 0030 0006
    0x0001:  51c0 a800
 => nil
+```
+
+```ruby
+irb> mpr = Mp_reach.new :safi=>128, :nexthop=> ['10.0.0.1','10.0.0.2'], :nlri=> {:rd=> [100,100], :prefix=> '192.168.0.0/24', :label=>101}
+=> #<BGP::Mp_reach:0x1013d54f8
+ @flags=8,
+ @nexthops=
+  [#<BGP::Vpn:0x1013d4918
+    @prefix=#<BGP::Prefix: IPv4:10.0.0.1/255.255.255.255>,
+    @rd=#<BGP::Rd:0x1013ccec0 @admin=0, @assign=0, @enc_type=0>>,
+   #<BGP::Vpn:0x1013ce1a8
+    @prefix=#<BGP::Prefix: IPv4:10.0.0.2/255.255.255.255>,
+    @rd=#<BGP::Rd:0x1013c0d28 @admin=0, @assign=0, @enc_type=0>>],
+ @nlris=
+  [#<BGP::Labeled:0x1013bf950
+    @labels=
+     #<BGP::Label_stack:0x1013bf860
+      @label_stack=[#<BGP::Label:0x1013bf770 @exp=0, @label=101>]>,
+    @prefix=
+     #<BGP::Vpn:0x1013bf9f0
+      @prefix=#<BGP::Prefix: IPv4:192.168.0.0/255.255.255.0>,
+      @rd=#<BGP::Rd:0x1013bfea0 @admin=100, @assign=100, @enc_type=0>>>],
+ @safi=128,
+ @type=14>
+=> nil
+
+irb> puts mpr.to_s(:tcpdump)
+ Mp Reach (14), length: 44, Flags [O]: 
+    AFI IPv4 (1), SAFI Labeled VPN Unicast (128)
+    nexthop: 10.0.0.1, 10.0.0.2
+      Label Stack=101 (bottom) RD=100:100, IPv4=192.168.0.0/24
+   0x0000:  0001 8018 0000 0000 0000 0000 0a00 0001
+   0x0001:  0000 0000 0000 0000 0a00 0002 0070 0006
+   0x0002:  5100 0000 6400 0000 64c0 a800
+=> nil
+
 ```
