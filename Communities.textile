@@ -1,0 +1,35 @@
+```ruby
+irb> Communities::Community.new(0x13112805).to_s
+=> "4881:10245"
+irb> Communities::Community.new(:no_export).to_s
+=> "65535:65281"
+irb> Communities::Community.new(:no_peer).to_s
+=> "65535:65284"
+irb> Communities::Community.new(:no_advertise).to_s
+=> "65535:65282"
+irb> Communities::Community.new(:no_export_sub_confed).to_s
+=> "65535:65283"
+
+```
+
+```ruby
+
+irb> communities = Communities.new("113:10", "113:20", "113:30", "113:40")
+=> #<BGP::Communities:0x101653568 ...>
+
+irb> pp communities
+#<BGP::Communities:0x101653568
+ @communities=
+  [#<BGP::Communities::Community:0x101652ff0 @value=7405578>,
+   #<BGP::Communities::Community:0x101651d80 @value=7405588>,
+   #<BGP::Communities::Community:0x101650ac0 @value=7405598>,
+   #<BGP::Communities::Community:0x10164fd50 @value=7405608>],
+ @flags=12,
+ @type=8>
+=> nil
+
+irb> communities.to_shex
+=> "c008100071000a007100140071001e00710028"
+
+
+```
