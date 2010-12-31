@@ -26,6 +26,4 @@ h1. Attributes
 * [[Local Preference]]
 * [[Multi Exit Descriptor]]
 * [[Communities]]
-
-
-
+* [[Originator Id]]
