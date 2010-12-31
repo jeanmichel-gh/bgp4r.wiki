@@ -1,0 +1,26 @@
+```ruby
+irb> cluster_list = Cluster_list.new '192.168.0.1','10.0.0.1'
+=> #<BGP::Cluster_list:0x1013d6c40 ...>
+
+irb> pp cluster_list
+#<BGP::Cluster_list:0x1013d6c40
+ @cluster_ids=
+  [#<BGP::Cluster_list::Id:0x1013d6920
+    @id=#<IPAddr: IPv4:192.168.0.1/255.255.255.255>>,
+   #<BGP::Cluster_list::Id:0x1013d63f8
+    @id=#<IPAddr: IPv4:10.0.0.1/255.255.255.255>>],
+ @flags=8,
+ @type=10>
+=> nil
+
+irb> cluster_list.to_shex
+=> "800a08c0a800010a000001"
+
+irb cluster_list.to_s
+=> "[Oncr] (10) Cluster List: [800a08c0a800010a00000...] '192.168.0.1 10.0.0.1'"
+
+irb> puts cluster_list.to_s :tcpdump
+Cluster List (10), length: 8, Flags [O]: 192.168.0.1 10.0.0.1
+   0x0000:  c0a8 0001 0a00 0001
+=> nil
+```
