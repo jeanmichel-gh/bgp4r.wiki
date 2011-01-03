@@ -1,4 +1,4 @@
-<pre>
+```ruby
 irb> dyn_cap = BGP::OPT_PARM::CAP::Dynamic.new
 => #<BGP::OPT_PARM::CAP::Dynamic:0x10140c228 @parm_type=2, @code=67>
-</pre>
+```
