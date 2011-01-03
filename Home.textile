@@ -34,3 +34,8 @@ h1. Attributes
 * [[Aggregator]]
 * [[As4 Aggregator]]
 * [[Atomic Aggregate]]
+
+h1. Path Attributes
+
+* [[Create|path_attr_create]]
+
