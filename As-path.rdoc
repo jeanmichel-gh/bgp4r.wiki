@@ -1,0 +1,67 @@
+
+= Segments
+== Sequence
+```ruby
+irb> sequence = As_path::Sequence.new 1,2,3
+=> #<BGP::As_path::Sequence:0x10148e3e0 @as=[1, 2, 3], @seg_type=2>
+irb> puts sequence
+=> 1 2 3
+```
+== Set
+```ruby
+irb> set = As_path::Set.new 1,2,3
+=> #<BGP::As_path::Set:0x1014d1140 @as=[1, 2, 3], @seg_type=1>
+irb> puts set
+=> {1, 2, 3}
+```
+
+== Confed Sequence
+```ruby
+irb> confed_sequence = As_path::Confed_sequence.new 1,2,3
+=> #<BGP::As_path::Confed_sequence:0x1013e1578 @as=[1, 2, 3], @seg_type=3>
+irb> puts confed_sequence
+=> (1 2 3)
+```
+
+== Confed Set
+```ruby
+irb> confed_set = As_path::Confed_set.new 1,2,3
+=> #<BGP::As_path::Confed_set:0x10143ab28 @as=[1, 2, 3], @seg_type=4>
+irb> puts confed_set
+=> [1, 2, 3]
+```
+
+= As Path
+
+```ruby
+irb> as_path = As_path.new
+=> #<BGP::As_path:0x101610fb0 @as4byte=false, @flags=4, @type=2, @segments=[]>
+irb> as_path << As_path::Set.new(1,2,3)
+=> [#<BGP::As_path::Set:0x1015f2fb0 @as=[1, 2, 3], @seg_type=1>]
+irb> as_path << As_path::Sequence.new(4,5,6)
+=> [#<BGP::As_path::Set:0x1015f2fb0 @as=[1, 2, 3], @seg_type=1>, #<BGP::As_path::Sequence:0x1015d94c0 @as=[4, 5, 6], @seg_type=2>]
+irb> as_path << As_path::Confed_set.new(7,8)
+=> [#<BGP::As_path::Set:0x1015f2fb0 @as=[1, 2, 3], @seg_type=1>, #<BGP::As_path::Sequence:0x1015d94c0 @as=[4, 5, 6], @seg_type=2>, #<BGP::As_path::Confed_set:0x1015cce00 @as=[7, 8], @seg_type=4>]
+irb> as_path << As_path::Confed_sequence.new(9,10)
+=> [#<BGP::As_path::Set:0x1015f2fb0 @as=[1, 2, 3], @seg_type=1>, #<BGP::As_path::Sequence:0x1015d94c0 @as=[4, 5, 6], @seg_type=2>, #<BGP::As_path::Confed_set:0x1015cce00 @as=[7, 8], @seg_type=4>, #<BGP::As_path::Confed_sequence:0x1015b9f58 @as=[9, 10], @seg_type=3>]
+irb> pp as_path
+#<BGP::As_path:0x101610fb0
+ @as4byte=false,
+ @flags=4,
+ @segments=
+  [#<BGP::As_path::Set:0x1015f2fb0 @as=[1, 2, 3], @seg_type=1>,
+   #<BGP::As_path::Sequence:0x1015d94c0 @as=[4, 5, 6], @seg_type=2>,
+   #<BGP::As_path::Confed_set:0x1015cce00 @as=[7, 8], @seg_type=4>,
+   #<BGP::As_path::Confed_sequence:0x1015b9f58 @as=[9, 10], @seg_type=3>],
+ @type=2>
+=> nil
+irb> as_path.as_path
+=> "{1, 2, 3} 4 5 6 [7, 8] (9 10)"
+irb> as_path.to_shex
+=> "40021c0103000100020003020300040005000604020007000803020009000a"
+irb> as_path.to_shex(true)
+=> "40023001030000000100000002000000030203000000040000000500000006040200000007000000080302000000090000000a"
+```
+
+
+
