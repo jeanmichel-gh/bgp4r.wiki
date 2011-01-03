@@ -42,9 +42,7 @@ h1. Path Attributes
 h1. Network Layer Reachability Information
 
 * [[Label Stack]]
-
-
-
-
-
-
+* [[NLRI]]
+* [[Inet]]
+* [[Vpn]]
+* [[Labeled]]
