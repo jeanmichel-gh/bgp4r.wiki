@@ -101,3 +101,24 @@ irb(main):131:0> pp pa.methods.grep(/has_a_.+_attr\?/)
  "has_a_multi_exit_disc_attr?"]
 => nil
 ```
+```ruby
+irb(main):134:0> puts pa
+Path Attributes:
+  [OTcr]  (8) Communities: [c00804000d000b] '13:11'
+  [Oncr]  (4) Multi Exit Disc: [80040400000014] '(0x0014) 20'
+  [wTcr]  (5) Local Pref: [4005040000000a] '(0x000a) 10'
+  [wTcr]  (2)    As Path: [400200] 'empty'
+  [wTcr]  (1)     Origin: [40010100] 'igp'
+=> nil
+irb(main):135:0> pa.has_a_communities_attr?
+=> true
+irb(main):136:0> pa.has_a_as_path_attr?
+=> true
+irb(main):137:0> pa.has_a_multi_exit_disc_attr?
+=> true
+irb(main):138:0> pa.has_a_next_hop_attr?
+=> false
+irb(main):139:0> pa.has_a_extended_communities_attr?
+=> false
+irb(main):140:0> 
+```
