@@ -1,4 +1,3 @@
-
 = Segments
 == Sequence
 ```ruby
@@ -14,7 +13,6 @@ irb> set = As_path::Set.new 1,2,3
 irb> puts set
 => {1, 2, 3}
 ```
-
 == Confed Sequence
 ```ruby
 irb> confed_sequence = As_path::Confed_sequence.new 1,2,3
@@ -43,9 +41,7 @@ irb> as_path << As_path::Sequence.new(4,5,6)
 irb> as_path << As_path::Confed_set.new(7,8)
 => [#<BGP::As_path::Set:0x1015f2fb0 @as=[1, 2, 3], @seg_type=1>, #<BGP::As_path::Sequence:0x1015d94c0 @as=[4, 5, 6], @seg_type=2>, #<BGP::As_path::Confed_set:0x1015cce00 @as=[7, 8], @seg_type=4>]
 irb> as_path << As_path::Confed_sequence.new(9,10)
-=> [#<BGP::As_path::Set:0x1015f2fb0 @as=[1, 2, 3], @seg_type=1>, #<BGP::As_path::Sequence:0x1015d94c0 @as=[4, 5, 6], @seg_type=2>, #<BGP::As_path::Confed_set:0x1015cce00 @as=[7, 8], @seg_type=4>, #<BGP::As_path::Confed_sequence:0x1015b9f58 @as=[9, 10], @seg_type=3>]
-irb> pp as_path
-#<BGP::As_path:0x101610fb0
+=> [#<BGP::As_path:0x101610fb0
  @as4byte=false,
  @flags=4,
  @segments=
