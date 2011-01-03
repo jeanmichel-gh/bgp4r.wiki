@@ -37,5 +37,5 @@ h1. Attributes
 
 h1. Path Attributes
 
-* [[Create|path_attr_create]]
+* [[Path Attributes|Path_attr_create]]
 
