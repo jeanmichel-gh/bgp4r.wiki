@@ -82,3 +82,22 @@ Path Attributes:
 irb(main):124:0> 
 
 ```
+== Reflecting ...
+
+```ruby
+irb(main):131:0> pp pa.methods.grep(/has_a_.+_attr\?/)
+["has_a_origin_attr?",
+ "has_a_cluster_list_attr?",
+ "has_a_as_path_attr?",
+ "has_a_atomic_aggregate_attr?",
+ "has_a_mp_reach_attr?",
+ "has_a_next_hop_attr?",
+ "has_a_mp_unreach_attr?",
+ "has_a_communities_attr?",
+ "has_a_originator_id_attr?",
+ "has_a_local_pref_attr?",
+ "has_a_extended_communities_attr?",
+ "has_a_aggregator_attr?",
+ "has_a_multi_exit_disc_attr?"]
+=> nil
+```
