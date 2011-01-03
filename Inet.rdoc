@@ -1,0 +1,27 @@
+== Ipv4
+
+```ruby
+irb> inet_unicast = Inet_multicast.new('192.168.0.0/16')
+=> #<BGP::Inet_multicast: IPv4:192.168.0.0/255.255.0.0>
+
+irb> inet_multicast = Inet_multicast.new('192.168.0.0/16')
+=> #<BGP::Inet_multicast: IPv4:192.168.0.0/255.255.0.0>
+
+irb> inet_multicast.safi
+=> 2
+
+```
+
+== Ipv6
+
+```ruby
+irb> inet_unicast = Inet_unicast.new('2011:13:11::/64')
+=> #<BGP::Inet_unicast: IPv6:2011:0013:0011:0000:0000:0000:0000:0000/ffff:ffff:ffff:ffff:0000:0000:0000:0000>
+
+irb> inet_multicast = Inet_multicast.new('2011:13:11::/64')
+=> #<BGP::Inet_multicast: IPv6:2011:0013:0011:0000:0000:0000:0000:0000/ffff:ffff:ffff:ffff:0000:0000:0000:0000>
+irb> inet_multicast.afi
+=> 2
+irb> inet_multicast.safi
+=> 2
+```
