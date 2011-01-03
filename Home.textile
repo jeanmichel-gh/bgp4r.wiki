@@ -30,3 +30,6 @@ h1. Attributes
 * [[Cluster List]]
 * [[Extended Communities]]
 * [[MP-Reach]]
+* [[Aggregator]]
+* [[As4_aggregator]]
+* [[Atomic Aggregate]]
