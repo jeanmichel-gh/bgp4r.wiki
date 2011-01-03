@@ -1,0 +1,48 @@
+```ruby
+irb> pa = Path_attribute.new \
+irb* Origin.new(:egp),
+irb* Next_hop.new('10.0.0.1'),
+irb* As_path.new(1,2,3,4),
+irb* Communities.new('13:11 28:05')
+=> #<BGP::Path_attribute:0x101488210
+ @attributes=
+  [#<BGP::Origin:0x1014a43e8 @flags=4, @origin=1, @type=1>,
+   #<BGP::Next_hop:0x10149a140
+    @flags=4,
+    @next_hop=#<IPAddr: IPv4:10.0.0.1/255.255.255.255>,
+    @type=3>,
+   #<BGP::As_path:0x101499ee8
+    @as4byte=false,
+    @flags=4,
+    @segments=
+     [#<BGP::As_path::Sequence:0x1014999e8 @as=[1, 2, 3, 4], @seg_type=2>],
+    @type=2>,
+   #<BGP::Communities:0x101488238
+    @communities=
+     [#<BGP::Communities::Community:0x101487d88 @value=851979>,
+      #<BGP::Communities::Community:0x101487d60 @value=1835013>],
+    @flags=12,
+    @type=8>]>
+```
+
+```ruby
+irb(main):063:0> puts pa.to_s
+Path Attributes:
+  [wTcr]  (1)     Origin: [40010101] 'egp'
+  [wTcr]  (3)   Next Hop: [4003040a000001] '10.0.0.1'
+  [wTcr]  (2)    As Path: [40020a020400010002000...] '1 2 3 4'
+  [OTcr]  (8) Communities: [c00808000d000b001c000...] '13:11 28:5'
+```
+
+```ruby
+irb(main):064:0> puts pa.to_s :tcpdump
+Path Attributes:
+  Origin (1), length: 1, Flags [T]: egp
+   0x0000:  01
+  Next Hop (3), length: 4, Flags [T]: 10.0.0.1
+   0x0000:  0a00 0001
+  As Path (2), length: 10, Flags [T]: 1 2 3 4
+   0x0000:  0204 0001 0002 0003 0004
+  Communities (8), length: 8, Flags [OT]: 13:11 28:5
+   0x0000:  000d 000b 001c 0005
+```
