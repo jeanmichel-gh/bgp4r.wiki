@@ -1,15 +1,16 @@
 ```ruby
-irb(main):051:0> vpn4 =  Vpn.new('10.0.0.1/24', Rd.new(1,1))
-=> #<BGP::Vpn:0x1016889c0 @rd=#<BGP::Rd:0x101688a10 @enc_type=0, @assign=1, @admin=1>, @prefix=#<BGP::Prefix: IPv4:10.0.0.0/255.255.255.0>>
-irb(main):052:0> vpn6 =  Vpn.new('2011:1311::/64', Rd.new(1,1))
-=> #<BGP::Vpn:0x101667068 @rd=#<BGP::Rd:0x101667108 @enc_type=0, @assign=1, @admin=1>, @prefix=#<BGP::Prefix: IPv6:2011:1311:0000:0000:0000:0000:0000:0000/ffff:ffff:ffff:ffff:0000:0000:0000:0000>>
-irb(main):053:0> vpn4.to_s
+irb> vpn4 =  Vpn.new('10.0.0.1/24', Rd.new(1,1))
+=> #<BGP::Vpn:0x1016889c0 @rd=#<BGP::Rd:0x101688a10 @enc_type=0, @assign=1, @admin=1>, 
+   @prefix=#<BGP::Prefix: IPv4:10.0.0.0/255.255.255.0>>
+irb> vpn6 =  Vpn.new('2011:1311::/64', Rd.new(1,1))
+=> #<BGP::Vpn:0x101667068 @rd=#<BGP::Rd:0x101667108 @enc_type=0, @assign=1, @admin=1>, 
+   @prefix=#<BGP::Prefix: IPv6:2011:1311:0000:0000:0000:0000:0000:0000/ffff:ffff:ffff:ffff:0000:0000:0000:0000>>
+irb> vpn4.to_s
 => "RD=1:1, IPv4=10.0.0.0/24"
-irb(main):054:0> vpn6.to_s
+irb> vpn6.to_s
 => "RD=1:1, IPv6=2011:1311::/64"
-irb(main):055:0> vpn4.to_shex
+irb> vpn4.to_shex
 => "5800000001000000010a0000"
-irb(main):056:0> vpn6.to_shex
+irb> vpn6.to_shex
 => "8000000001000000012011131100000000"
-irb(main):057:0> 
 ```
