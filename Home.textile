@@ -47,3 +47,12 @@ h1. Network Layer Reachability Information
 * [[Inet]]
 * [[Vpn]]
 * [[Labeled]]
+
+h1. Messages
+
+* [[Keepalive]]
+* [[Open]]
+* [[Update]]
+* [[Notification]]
+* [[Route Refresh]]
+* [[Capability]]
