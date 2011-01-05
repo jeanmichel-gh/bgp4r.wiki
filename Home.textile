@@ -6,17 +6,14 @@ h1. Examples
 * [[A test that ensures that a malformed BGP update message is greeted by a BGP Notification message from the DUT]]
 * [[A test that verifies that an eBGP peering neighbor prepends its own AS number to the AS_PATH attribute when advertising prefixes]]
 
-h1. Capabilities
+h1. Messages
 
-* [[4-Octet Autonomous System Number]]
-* [[Multiprotocol BGP]]
-* [[Route Refresh]]
-* [[Graceful Restart]]
-* [[Dynamic]]
-
-h1. Outbound Route Filtering
-
-* [[Prefix ORF]]
+* [[Keepalive]]
+* [[Open]]
+* [[Update]]
+* [[Notification]]
+* [[Route Refresh|route-refresh-msg]]
+* [[Capability]]
 
 h1. Attributes
 
@@ -48,11 +45,14 @@ h1. Network Layer Reachability Information
 * [[Vpn]]
 * [[Labeled]]
 
-h1. Messages
+h1. Capabilities
 
-* [[Keepalive]]
-* [[Open]]
-* [[Update]]
-* [[Notification]]
-* [[Route Refresh|route-refresh-msg]]
-* [[Capability]]
+* [[4-Octet Autonomous System Number]]
+* [[Multiprotocol BGP]]
+* [[Route Refresh]]
+* [[Graceful Restart]]
+* [[Dynamic]]
+
+h1. Outbound Route Filtering
+
+* [[Prefix ORF]]
