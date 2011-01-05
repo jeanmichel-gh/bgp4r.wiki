@@ -7,6 +7,11 @@ ruby-1.9.2-preview3 > Route_refresh.new :afi=>1, :safi=>2
 AFI IPv4 (1), SAFI Multicast (2) 
 ```
 ```ruby
+ruby-1.9.2-preview3 > Route_refresh.new(:afi=>1,:safi=>2).to_shex
+ => "ffffffffffffffffffffffffffffffff00170500010002" 
+```
+
+```ruby
  rr =  Orf_route_refresh.new
  rr.afi=1
  rr.safi=1
@@ -31,3 +36,9 @@ BGP::Prefix_orf, 5 entries:
   seq  40    add 40.0.0.0/8 permit
   seq  50    add 50.0.0.0/8 permit 
 ```
+
+```ruby
+ruby-1.9.2-preview3 > rr.to_shex
+ => "ffffffffffffffffffffffffffffffff0047050001000140002d000000000a0000080a000000001400000814000000001e0000081e000000002800000828000000003200000832" 
+```
+
