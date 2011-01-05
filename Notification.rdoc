@@ -32,9 +32,6 @@ ruby-1.9.2-preview3 > BGP::Notification.new 7,1
 ruby-1.9.2-preview3 > BGP::Notification.new 99,99
  => Notification (3), length: 21: Undefined (99), Undefined (99)  
 ```
-ruby-1.9.2-preview3 > BGP::Notification.new 8,0
- => Notification (3), length: 21: Undefined (8), Undefined (0)  
-```
 ```ruby
 ruby-1.9.2-preview3 > BGP::Notification.new(7,1).to_shex
  => "ffffffffffffffffffffffffffffffff0015030701" 
