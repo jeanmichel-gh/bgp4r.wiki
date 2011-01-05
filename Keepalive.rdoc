@@ -1,0 +1,4 @@
+```ruby
+ruby-1.9.2-preview3 > BGP::Keepalive.new
+ => Keepalive Message (4), length: 19, [001304] 
+```
