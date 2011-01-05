@@ -37,7 +37,7 @@
 0x0005:  0000 134f 0000
 ```
 ```ruby
-Update.new(
+> update = Update.new(
   Path_attribute.new(
     Origin.new(1),
     Next_hop.new('192.168.1.5'),
@@ -73,4 +73,19 @@ Update.new(
 0x0004:  0001 0137 003b 0af5 0040 114d 0000 124e
 0x0005:  0000 134f 0000
 
+
+> update.path_attribute.has_a_next_hop_attr?
+ => true 
+> update.path_attribute.has_a_atomic_aggregate_attr?
+ => false 
+> update.path_attribute.has_a_local_pref_attr?
+ => true 
+> update.nlri.size
+ => 3 
+
+> update.path_attribute[:local_pref]
+ => [wTcr]  (5) Local Pref: [40050400000064] '(0x0064) 100' 
+
+> update.nlri.nlris[2]
+ => #<BGP::Base_nlri::Ip4: IPv4:79.0.0.0/255.255.224.0> 
 ```
