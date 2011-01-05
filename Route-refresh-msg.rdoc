@@ -1,4 +1,12 @@
 ```ruby
+ruby-1.9.2-preview3 > Route_refresh.new :afi=>1, :safi=>1
+ => Route Refresh (5), length: 23
+AFI IPv4 (1), SAFI Unicast (1) 
+ruby-1.9.2-preview3 > Route_refresh.new :afi=>1, :safi=>2
+ => Route Refresh (5), length: 23
+AFI IPv4 (1), SAFI Multicast (2) 
+```
+```ruby
  rr =  Orf_route_refresh.new
  rr.afi=1
  rr.safi=1
@@ -11,6 +19,7 @@ orf = Prefix_orf.new([
  ])
  rr << orf
 ```
+
 ```ruby
 ruby-1.9.2-preview3 > rr
  => ORF Route Refresh (5), length: 71
