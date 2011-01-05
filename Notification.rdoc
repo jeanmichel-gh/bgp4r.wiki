@@ -1,45 +1,45 @@
-```ruby
-ruby-1.9.2-preview3 > BGP::Notification.new 1,0
+```ruby 
+> BGP::Notification.new 1,0
  => Notification (3), length: 21: Header Error (1), Undefined (0)  
-ruby-1.9.2-preview3 > BGP::Notification.new 1,1
+> BGP::Notification.new 1,1
  => Notification (3), length: 21: Header Error (1), Connection Not Synchronized (1)  
-ruby-1.9.2-preview3 > BGP::Notification.new 2,0
+> BGP::Notification.new 2,0
  => Notification (3), length: 21: OPEN msg error (2), Undefined (0)  
-ruby-1.9.2-preview3 > BGP::Notification.new 2,1
+> BGP::Notification.new 2,1
  => Notification (3), length: 21: OPEN msg error (2), Unsupported Version Number (1)  
-ruby-1.9.2-preview3 > BGP::Notification.new 3,0
+> BGP::Notification.new 3,0
  => Notification (3), length: 21: UPDATE msg error (3), Undefined (0)  
-ruby-1.9.2-preview3 > BGP::Notification.new 3,1
+> BGP::Notification.new 3,1
  => Notification (3), length: 21: UPDATE msg error (3), Malformed Attribute List (1)  
-ruby-1.9.2-preview3 > BGP::Notification.new 4,0
+> BGP::Notification.new 4,0
  => Notification (3), length: 21: Hold Timer Expired (4), Undefined (0)  
-ruby-1.9.2-preview3 > BGP::Notification.new 4,1
+> BGP::Notification.new 4,1
  => Notification (3), length: 21: Hold Timer Expired (4), Undefined (1)  
-ruby-1.9.2-preview3 > BGP::Notification.new 5,0
+> BGP::Notification.new 5,0
  => Notification (3), length: 21: Finite State Machine Error (5), Undefined (0)  
-ruby-1.9.2-preview3 > BGP::Notification.new 5,1
+> BGP::Notification.new 5,1
  => Notification (3), length: 21: Finite State Machine Error (5), Undefined (1)  
-ruby-1.9.2-preview3 > BGP::Notification.new 6,0
+> BGP::Notification.new 6,0
  => Notification (3), length: 21: Cease (6), Undefined (0)  
-ruby-1.9.2-preview3 > BGP::Notification.new 6,1
+> BGP::Notification.new 6,1
  => Notification (3), length: 21: Cease (6), Maximum Number of Prefixes Reached (1)  
-ruby-1.9.2-preview3 > BGP::Notification.new 7,0
+> BGP::Notification.new 7,0
  => Notification (3), length: 21: CAPABILITY Message Error (7), Undefined (0)  
-ruby-1.9.2-preview3 > BGP::Notification.new 7,1
+> BGP::Notification.new 7,1
  => Notification (3), length: 21: CAPABILITY Message Error (7), Unknown Sequence Number (1)
 ```
 ```ruby
-ruby-1.9.2-preview3 > BGP::Notification.new 99,99
+ > BGP::Notification.new 99,99
  => Notification (3), length: 21: Undefined (99), Undefined (99)  
 ```
 ```ruby
-ruby-1.9.2-preview3 > BGP::Notification.new(7,1).to_shex
+> BGP::Notification.new(7,1).to_shex
  => "ffffffffffffffffffffffffffffffff0015030701" 
 ```
 ```ruby
-ruby-1.9.2-preview3 >  BGP::Notification.code_to_s(7,2)
+>  BGP::Notification.code_to_s(7,2)
  => "Invalid Capability Length" 
-ruby-1.9.2-preview3 >  Notification.code_to_s(1,3)
+>  Notification.code_to_s(1,3)
  => "Bad Message Type" 
 ```
 
