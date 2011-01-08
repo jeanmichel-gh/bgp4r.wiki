@@ -1,0 +1,15 @@
+```ruby
+
+add_path_cap = BGP::OPT_PARM::CAP::Add_path.new
+add_path_cap.add :send, 1, 1
+add_path_cap.add :recv, 2, 128
+add_path_cap.add :send_and_receive, :ipv6, :unicast
+
+> puts add_path_cap
+Option Capabilities Advertisement (2): [020e450c000101010002010300028002]
+    Add-path Extension (69), length: 4
+        AFI IPv6 (2), SAFI Unicast (1), SEND_AND_RECV (3)
+        AFI IPv4 (1), SAFI Unicast (1), SEND (1)
+        AFI IPv6 (2), SAFI Labeled VPN Unicast (128), RECV (2)
+
+```
