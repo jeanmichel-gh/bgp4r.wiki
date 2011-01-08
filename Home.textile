@@ -30,7 +30,7 @@ h1. Capabilities
 * [[Route Refresh]]
 * [[Graceful Restart]]
 * [[Dynamic]]
-* [[Add Path|add_path_cap]]
+* [[Add Path| Add-path-cap]]
 
 h1. Outbound Route Filtering
 
