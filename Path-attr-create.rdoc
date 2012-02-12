@@ -141,3 +141,93 @@ irb(main):139:0> pa.has_a_extended_communities_attr?
 => false
 irb(main):140:0> 
 ```
+
+=== Using Hash
+
+```rubuy
+irb >      h = {
+irb >           :cluster_list=>["1.0.1.1"], 
+irb >           :as_path=>{}, 
+irb >           :communities=>["1133:2015"], 
+irb >           :local_pref=>113, 
+irb >           :origin=>:incomplete,
+irb >           :multi_exit_disc=>10, 
+irb >           :extended_communities=>[{:route_target=>[13111, 26054]}], 
+irb >           :originator_id=>"196.168.28.123", 
+irb >           :mp_reach=>{
+irb >               :nexthop=>["10.0.0.2"], :afi=>1, :safi=>128, 
+irb >               :nlris=>[
+irb >                   {:label=>2226, :prefix=>"172.23.21.113/32", :rd=>[1311, 4567814]}, 
+irb >                   {:label=>2151, :prefix=>"10.48.9.175/32",   :rd=>[1311, 32117824]}, 
+irb >                   {:label=>3382, :prefix=>"172.33.169.92/32", :rd=>[1311, 80037224]}, 
+irb >                   {:label=>1452, :prefix=>"10.46.52.31/32",   :rd=>[1311, 3117824]}, 
+irb >                 ], 
+irb >             }
+irb?>       }
+ => {:cluster_list=>["1.0.1.1"], :as_path=>{}, :communities=>["1133:2015"], :local_pref=>113, :origin=>:incomplete, :multi_exit_disc=>10, :extended_communities=>[{:route_target=>[13111, 26054]}], :originator_id=>"196.168.28.123", :mp_reach=>{:nexthop=>["10.0.0.2"], :afi=>1, :safi=>128, :nlris=>[{:label=>2226, :prefix=>"172.23.21.113/32", :rd=>[1311, 4567814]}, {:label=>2151, :prefix=>"10.48.9.175/32", :rd=>[1311, 32117824]}, {:label=>3382, :prefix=>"172.33.169.92/32", :rd=>[1311, 80037224]}, {:label=>1452, :prefix=>"10.46.52.31/32", :rd=>[1311, 3117824]}]}} 
+irb > 
+irb >   pa = Path_attribute.new h
+ => Path Attributes:
+  [Oncr] (10) Cluster List: [800a0401000101] '1.0.1.1'
+  [wTcr]  (2)    As Path: [400200] 'empty'
+  [OTcr]  (8) Communities: [c00804046d07df] '1133:2015'
+  [wTcr]  (5) Local Pref: [40050400000071] '(0x0071) 113'
+  [wTcr]  (1)     Origin: [40010102] 'incomplete'
+  [Oncr]  (4) Multi Exit Disc: [8004040000000a] '(0x000a) 10'
+  [OTcr] (16) Extended Communities: [c0100800023337000065c...] '
+  Carried Extended communities
+     Route target: 13111:26054'
+  [Oncr]  (9) Originator Id: [800904c4a81c7b] '196.168.28.123'
+  [Oncr] (14)   Mp Reach: [800e510001800c0000000...] '
+    AFI IPv4 (1), SAFI Labeled VPN Unicast (128)
+    nexthop: 10.0.0.2
+      Label Stack=2226 (bottom) RD=1311:4567814, IPv4=172.23.21.113/32
+      Label Stack=2151 (bottom) RD=1311:32117824, IPv4=10.48.9.175/32
+      Label Stack=3382 (bottom) RD=1311:80037224, IPv4=172.33.169.92/32
+      Label Stack=1452 (bottom) RD=1311:3117824, IPv4=10.46.52.31/32' 
+irb > puts pa.to_hash.to_yaml
+--- 
+:cluster_list: 
+- 1.0.1.1
+:as_path: {}
+
+:communities: 
+- 1133:2015
+:local_pref: 113
+:origin: :incomplete
+:multi_exit_disc: 10
+:extended_communities: 
+- :route_target: 
+  - 13111
+  - 26054
+:originator_id: 196.168.28.123
+:mp_reach: 
+  :safi: 128
+  :afi: 1
+  :nlris: 
+  - :label: 2226
+    :rd: 
+    - 1311
+    - 4567814
+    :prefix: 172.23.21.113/32
+  - :label: 2151
+    :rd: 
+    - 1311
+    - 32117824
+    :prefix: 10.48.9.175/32
+  - :label: 3382
+    :rd: 
+    - 1311
+    - 80037224
+    :prefix: 172.33.169.92/32
+  - :label: 1452
+    :rd: 
+    - 1311
+    - 3117824
+    :prefix: 10.46.52.31/32
+  :nexthop: 
+  - 10.0.0.2
+ => nil 
+irb >
+
+```
