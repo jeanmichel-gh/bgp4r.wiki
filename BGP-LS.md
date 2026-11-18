@@ -1,4 +1,3 @@
-# BGP-LS
 
 BGP-LS carries an IGP's link-state database in BGP (RFC 9552), so a box
 outside the IGP, a collector or a controller, sees the whole topology.

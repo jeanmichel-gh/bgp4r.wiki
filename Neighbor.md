@@ -1,4 +1,3 @@
-# Neighbor
 
 A `Neighbor` is one BGP session, driven from a script. It runs the
 finite state machine, sends what you give it, and hands you what the

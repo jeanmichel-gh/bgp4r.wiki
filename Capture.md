@@ -1,4 +1,3 @@
-# Capture
 
 `bgp4r capture` reads BGP off the wire, or out of a pcap file, and prints
 one JSON line per BGP message: its flow, a summary, its octets, each

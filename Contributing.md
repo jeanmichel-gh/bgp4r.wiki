@@ -1,4 +1,3 @@
-# Contributing
 
 How the repository is laid out, the rules a change follows, and how a
 pull request gets in. `CLAUDE.md` at the top of the repository has every

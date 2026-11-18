@@ -1,4 +1,3 @@
-# NLRI and address families
 
 NLRI is the list of routes an UPDATE announces or withdraws. Each
 address family, an AFI and a SAFI, has its own NLRI format, and bgp4r

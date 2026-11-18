@@ -1,4 +1,3 @@
-# Getting started
 
 This page installs bgp4r and runs one BGP session on your own machine.
 `bgp4r-sim` sends 1000 routes to `bgp4rd`, and you look at them with

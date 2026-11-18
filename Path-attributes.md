@@ -1,4 +1,3 @@
-# Path attributes
 
 Each path attribute is a class. `Path_attribute` holds a set of them,
 and is what an UPDATE carries. The rules on [[The library]] apply to

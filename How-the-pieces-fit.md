@@ -1,4 +1,3 @@
-# How the pieces fit
 
 bgp4r is one library and the programs built on it. This page shows what
 each piece is for, which one to pick, and how routescope reaches them.

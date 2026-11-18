@@ -1,4 +1,3 @@
-# Control API and bgp4r-cli
 
 `bgp4rd` answers on a Unix socket: one JSON object per line each way.
 `bgp4r-cli` is its client. Everything routescope shows about a `bgp4rd`

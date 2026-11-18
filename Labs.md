@@ -1,4 +1,3 @@
-# Labs
 
 A lab is a few BGP speakers in containers, wired together, with a
 question to ask them. bgp4r has two kinds:

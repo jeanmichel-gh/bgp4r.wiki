@@ -1,4 +1,3 @@
-# The daemon, `bgp4rd`
 
 `bgp4rd` is a BGP router. It holds sessions, keeps an Adj-RIB-In per
 peer, decides, and passes its best paths on. It can install them in the

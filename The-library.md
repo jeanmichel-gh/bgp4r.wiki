@@ -1,4 +1,3 @@
-# The library
 
 Every BGP message, path attribute, NLRI and capability is a Ruby class.
 You build an object, encode it to wire bytes, and decode wire bytes back

@@ -1,4 +1,3 @@
-# Reference
 
 The flags of each program, the operator commands, the environment, the
 RFCs bgp4r covers, the documents in the repository, and what is known

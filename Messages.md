@@ -1,4 +1,3 @@
-# Messages
 
 BGP has six message types, and bgp4r has a class for each. This page
 builds each one and decodes a message from its bytes. The rules on

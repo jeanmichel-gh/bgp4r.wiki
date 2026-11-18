@@ -1,4 +1,3 @@
-# L3VPN PE
 
 `bgp4rd` can be a PE of a BGP/MPLS IP VPN (RFC 4364, and RFC 4659 for
 IPv6). It keeps one VRF per customer, sends each VRF's routes to the

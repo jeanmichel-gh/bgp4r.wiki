@@ -1,4 +1,3 @@
-# RIB and FIB
 
 `BGP::Rib` is the routing side of BGP (RFC 4271 section 9). It keeps an
 Adj-RIB-In per peer, runs the decision process, keeps the best path per

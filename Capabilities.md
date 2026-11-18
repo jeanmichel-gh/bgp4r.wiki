@@ -1,4 +1,3 @@
-# Capabilities
 
 A BGP speaker lists what it can do in its OPEN, as capabilities (RFC
 5492). Each capability is a class under `OPT_PARM::CAP`. The rules on

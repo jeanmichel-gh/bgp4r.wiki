@@ -1,4 +1,3 @@
-# Route reflection
 
 Inside one AS, a router does not pass a route learned from one internal
 peer to another. So every internal router must peer with every other. A

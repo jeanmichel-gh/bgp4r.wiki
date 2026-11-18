@@ -1,4 +1,3 @@
-# The fault matrix
 
 `lab/fault_matrix.rb` sends every case of the fault catalog to a router
 and scores what it did against RFC 7606. Each case gets a session of its

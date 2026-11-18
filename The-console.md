@@ -1,4 +1,3 @@
-# The console
 
 The console is an irb prompt with bgp4r loaded and short verbs for BGP:
 open a session, announce, withdraw, send a fault, read what came back. It

@@ -1,4 +1,3 @@
-# Protocol testing
 
 A router is a poor test peer: it checks and tidies what it sends, so it
 cannot send a bad message on purpose. bgp4r sends exactly what it is

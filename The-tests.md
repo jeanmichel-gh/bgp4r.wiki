@@ -1,4 +1,3 @@
-# The tests
 
 bgp4r has 228 test files. They are the best reference there
 is: each one builds real messages, or runs real sessions, and says what

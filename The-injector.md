@@ -1,4 +1,3 @@
-# The injector, `bgp4r-sim`
 
 `bgp4r-sim` holds BGP sessions and sends what it is told, when it is
 told: routes by hand, generated feeds, changed attributes, withdrawals,

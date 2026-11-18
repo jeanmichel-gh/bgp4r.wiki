@@ -1,4 +1,3 @@
-# Route generation
 
 bgp4r generates routes in bulk, in every address family: a million IPv4
 prefixes, an EVPN MAC table, a BGP-LS topology that does not exist. The
