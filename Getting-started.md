@@ -10,23 +10,29 @@ bgp4r runs on Ruby 3.3, 3.4 and 4.0. CI tests all three.
 
 **Install from git.** The `bgp4r` gem on rubygems.org dates from 2014. It
 has the library but not the daemon, the injector or anything else on this
-page.
+page. bgp4r needs [bfd4r](https://github.com/jeanmichel-gh/bfd4r), for
+BFD, and bfd4r is not on rubygems.org either, so install it first.
 
 ```sh
+git clone https://github.com/jeanmichel-gh/bfd4r.git
 git clone https://github.com/jeanmichel-gh/bgp4r.git
-cd bgp4r
-gem build bgp4r.gemspec
-gem install ./bgp4r-*.gem
+(cd bfd4r && gem build bfd4r.gemspec && gem install ./bfd4r-*.gem)
+(cd bgp4r && gem build bgp4r.gemspec && gem install ./bgp4r-*.gem)
 ```
 
-This installs four commands:
+bgp4r installs six commands:
 
 | Command | What it is |
 | --- | --- |
 | `bgp4rd` | the BGP daemon |
 | `bgp4r-cli` | the daemon's client, with IOS-style commands |
 | `bgp4r-sim` | the route injector, with an HTTP API |
+| `bgp4r-rtr` | an RPKI cache, which serves VRPs over RTR |
+| `bgp4r-bmp` | a BMP station, which writes what routers send as JSON lines |
 | `bgp4r` | everything else, as subcommands (below) |
+
+bfd4r installs its own: `bfdd4r`, `bfd4r-cli`, `bfd4r-sim` and
+`with-bfdd4r`. This page does not need them.
 
 ## Two configuration files
 
